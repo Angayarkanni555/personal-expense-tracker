@@ -1,0 +1,78 @@
+body {
+    font-family: Arial;
+    background-color: black;
+    color: white;
+    margin: 20px;
+}
+
+h1 {
+    color: white;
+    font-size: 32px;
+}
+
+h2 {
+    color: #ff3333;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+ul {
+    color: white;
+}
+
+table {
+    background-color: white;
+    color: black;
+    margin: 15px auto;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #b30000;
+    color: white;
+}
+
+td, th {
+    padding: 10px;
+}
+
+img {
+    border-radius: 5px;
+}
+
+a {
+    color: #ff3333;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+input, select, textarea {
+    padding: 7px;
+    margin: 5px;
+    border: 1px solid #999;
+}
+
+input[type="submit"] {
+    background-color: #b30000;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+}
+
+input[type="reset"] {
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+}
+
+footer {
+    margin-top: 20px;
+    color: #cccccc;
+}

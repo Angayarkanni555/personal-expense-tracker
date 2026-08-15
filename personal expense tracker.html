@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1d3557;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #1d3557;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            background: #457b9d;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #1d3557;
+        }
+
+        .reset-btn {
+            background: #e63946;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .reset-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* Financial Summary */
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .summary-box {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .income {
+            background: #d8f3dc;
+            color: #1b4332;
+        }
+
+        .expense {
+            background: #ffe5e5;
+            color: #9b2226;
+        }
+
+        .saving {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .summary-box h3 {
+            margin-bottom: 10px;
+        }
+
+        .summary-box p {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Expense Table */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #1d3557;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #e63946;
+            color: white;
+            padding: 7px 12px;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* Category Report */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .category-box {
+            background: #f1f5f9;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .category-box h3 {
+            color: #457b9d;
+            margin-bottom: 8px;
+        }
+
+        .category-box p {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+            .summary,
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Title -->
+
+        <h1>Personal Expense Calculator</h1>
+
+        <p class="subtitle">
+            Track your income, expenses and savings easily
+        </p>
+
+
+        <!-- Income Details -->
+
+        <div class="card">
+
+            <h2>💰 Income Details</h2>
+
+            <label for="income">
+                Monthly Income (₹)
+            </label>
+
+            <input
+                type="number"
+                id="income"
+                placeholder="Enter your income"
+            >
+
+            <button class="add-btn" onclick="setIncome()">
+                Set Income
+            </button>
+
+        </div>
+
+
+        <!-- Add Expense -->
+
+        <div class="card">
+
+            <h2>➕ Add Expense</h2>
+
+            <label for="expenseName">
+                Expense Name
+            </label>
+
+            <input
+                type="text"
+                id="expenseName"
+                placeholder="Example: Lunch"
+            >
+
+
+            <label for="category">
+                Category
+            </label>
+
+            <select id="category">
+
+                <option value="Food">
+                    Food
+                </option>
+
+                <option value="Travel">
+                    Travel
+                </option>
+
+                <option value="Education">
+                    Education
+                </option>
+
+                <option value="Shopping">
+                    Shopping
+                </option>
+
+                <option value="Bills">
+                    Bills
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <label for="amount">
+                Amount (₹)
+            </label>
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter amount"
+            >
+
+
+            <button class="add-btn" onclick="addExpense()">
+                Add Expense
+            </button>
+
+            <button class="reset-btn" onclick="resetAll()">
+                Reset
+            </button>
+
+        </div>
+
+
+        <!-- Financial Summary -->
+
+        <div class="card">
+
+            <h2>📊 Financial Summary</h2>
+
+            <div class="summary">
+
+                <div class="summary-box income">
+
+                    <h3>Total Income</h3>
+
+                    <p id="totalIncome">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+
+                <div class="summary-box expense">
+
+                    <h3>Total Expenses</h3>
+
+                    <p id="totalExpense">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+
+                <div class="summary-box saving">
+
+                    <h3>Savings</h3>
+
+                    <p id="savings">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Expense Details -->
+
+        <div class="card">
+
+            <h2>📋 Expense Details</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Expense</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="expenseTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Category-wise Report -->
+
+        <div class="card">
+
+            <h2>🏷️ Category-wise Report</h2>
+
+            <div class="categories">
+
+                <div class="category-box">
+
+                    <h3>Food</h3>
+
+                    <p id="Food">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+
+                <div class="category-box">
+
+                    <h3>Travel</h3>
+
+                    <p id="Travel">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+
+                <div class="category-box">
+
+                    <h3>Education</h3>
+
+                    <p id="Education">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+
+                <div class="category-box">
+
+                    <h3>Shopping</h3>
+
+                    <p id="Shopping">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+
+                <div class="category-box">
+
+                    <h3>Bills</h3>
+
+                    <p id="Bills">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+
+                <div class="category-box">
+
+                    <h3>Other</h3>
+
+                    <p id="Other">
+                        ₹0.00
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Store income
+        let income = 0;
+
+        // Store all expenses
+        let expenses = [];
+
+
+        // Set Income
+
+        function setIncome() {
+
+            let value =
+                Number(document.getElementById("income").value);
+
+            if (value <= 0) {
+
+                alert("Please enter a valid income.");
+
+                return;
+            }
+
+            income = value;
+
+            updateDisplay();
+        }
+
+
+        // Add Expense
+
+        function addExpense() {
+
+            let name =
+                document.getElementById("expenseName").value;
+
+            let category =
+                document.getElementById("category").value;
+
+            let amount =
+                Number(document.getElementById("amount").value);
+
+
+            if (name === "" || amount <= 0) {
+
+                alert("Please enter a valid expense.");
+
+                return;
+            }
+
+
+            // Create expense object
+
+            let expense = {
+
+                name: name,
+
+                category: category,
+
+                amount: amount
+
+            };
+
+
+            // Add expense to array
+
+            expenses.push(expense);
+
+
+            // Clear input fields
+
+            document.getElementById("expenseName").value = "";
+
+            document.getElementById("amount").value = "";
+
+
+            // Update screen
+
+            updateDisplay();
+        }
+
+
+        // Delete Expense
+
+        function deleteExpense(index) {
+
+            expenses.splice(index, 1);
+
+            updateDisplay();
+        }
+
+
+        // Update Everything
+
+        function updateDisplay() {
+
+            let totalExpense = 0;
+
+
+            // Category totals
+
+            let categories = {
+
+                Food: 0,
+
+                Travel: 0,
+
+                Education: 0,
+
+                Shopping: 0,
+
+                Bills: 0,
+
+                Other: 0
+
+            };
+
+
+            // Expense table
+
+            let table =
+                document.getElementById("expenseTable");
+
+            table.innerHTML = "";
+
+
+            // Loop through expenses
+
+            expenses.forEach(function(expense, index) {
+
+                totalExpense += expense.amount;
+
+                categories[expense.category] +=
+                    expense.amount;
+
+
+                let row = `
+                    <tr>
+
+                        <td>
+                            ${expense.name}
+                        </td>
+
+                        <td>
+                            ${expense.category}
+                        </td>
+
+                        <td>
+                            ₹${expense.amount.toFixed(2)}
+                        </td>
+
+                        <td>
+
+                            <button
+                                class="delete-btn"
+                                onclick="deleteExpense(${index})"
+                            >
+                                Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+                `;
+
+
+                table.innerHTML += row;
+
+            });
+
+
+            // Calculate savings
+
+            let savings =
+                income - totalExpense;
+
+
+            // Display income
+
+            document.getElementById("totalIncome")
+                .innerText =
+                "₹" + income.toFixed(2);
+
+
+            // Display expenses
+
+            document.getElementById("totalExpense")
+                .innerText =
+                "₹" + totalExpense.toFixed(2);
+
+
+            // Display savings
+
+            document.getElementById("savings")
+                .innerText =
+                "₹" + savings.toFixed(2);
+
+
+            // Display category totals
+
+            for (let category in categories) {
+
+                document.getElementById(category)
+                    .innerText =
+                    "₹" +
+                    categories[category].toFixed(2);
+
+            }
+
+        }
+
+
+        // Reset Everything
+
+        function resetAll() {
+
+            income = 0;
+
+            expenses = [];
+
+
+            document.getElementById("income").value = "";
+
+            document.getElementById("expenseName").value = "";
+
+            document.getElementById("amount").value = "";
+
+
+            updateDisplay();
+
+        }
+
+    </script>
+
+</body>
+</html>
