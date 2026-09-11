@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="weather.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Live Forecast</p>
+          <h1>Weather Dashboard</h1>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="search-panel card">
+          <form id="search-form" class="search-form">
+            <label for="city-input">Search city</label>
+            <div class="search-row">
+              <input
+                id="city-input"
+                type="text"
+                name="city"
+                placeholder="Enter city name"
+                aria-label="City name"
+              />
+              <button type="submit">Check Weather</button>
+            </div>
+          </form>
+          <p id="status-text" class="status-text" aria-live="polite"></p>
+        </section>
+
+        <section id="weather-card" class="weather-card card hidden" aria-live="polite">
+          <div class="weather-header">
+            <div>
+              <p class="location-label">Current weather</p>
+              <h2 id="weather-city">City</h2>
+            </div>
+            <div id="weather-icon" class="weather-icon" aria-label="Weather icon">☀️</div>
+          </div>
+
+          <div class="temperature-block">
+            <span id="temperature">--</span>
+            <span class="degree">°C</span>
+          </div>
+
+          <p id="weather-condition" class="condition">--</p>
+
+          <div class="weather-meta">
+            <div>
+              <span class="meta-label">Feels like</span>
+              <strong id="feels-like">--</strong>
+            </div>
+            <div>
+              <span class="meta-label">Humidity</span>
+              <strong id="humidity">--</strong>
+            </div>
+            <div>
+              <span class="meta-label">Wind</span>
+              <strong id="wind-speed">--</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="weather.js"></script>
+  </body>
+</html>

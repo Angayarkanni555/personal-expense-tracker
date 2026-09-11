@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About the Webinar</title>
+     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background: #f4f6ff;
+        }
+
+        header {
+            padding: 22px 8%;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #262377, #514bc4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        header img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        header h1 {
+            margin: 12px 0 0;
+            font-size: clamp(24px, 4vw, 42px);
+        }
+
+        nav {
+            margin-top: 18px;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 5px 8px;
+            padding: 9px 16px;
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.18);
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #f5c542;
+            color: #262377;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .intro,
+        .founder-card {
+            padding: 32px;
+            margin-bottom: 28px;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(38, 35, 119, 0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #262377;
+            font-size: 30px;
+        }
+
+        .founder-card {
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+        }
+
+        .founder-card img {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #f5c542;
+        }
+
+        h3 {
+            color: #262377;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        li::marker {
+            color: #f0b900;
+        }
+
+        footer {
+            padding: 22px;
+            text-align: center;
+            color: white;
+            background: #262377;
+        }
+
+        @media (max-width: 650px) {
+            .founder-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .founder-card ul {
+                text-align: left;
+            }
+        }
+    </style>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background: #f4f6ff;
+        }
+
+        header {
+            padding: 22px 8%;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #262377, #514bc4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        header img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        header h1 {
+            margin: 12px 0 0;
+            font-size: clamp(24px, 4vw, 42px);
+        }
+
+        nav {
+            margin-top: 18px;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 5px 8px;
+            padding: 9px 16px;
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.18);
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #f5c542;
+            color: #262377;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .intro,
+        .ceo-card {
+            padding: 32px;
+            margin-bottom: 28px;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(38, 35, 119, 0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #262377;
+            font-size: 30px;
+        }
+
+        .ceo-card {
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+        }
+
+        .ceo-card img {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #f5c542;
+        }
+
+        h3 {
+            color: #262377;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        li::marker {
+            color: #f0b900;
+        }
+
+        footer {
+            padding: 22px;
+            text-align: center;
+            color: white;
+            background: #262377;
+        }
+
+        @media (max-width: 650px) {
+            .ceo-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .ceo-card ul {
+                text-align: left;
+            }
+        }
+    </style>
+    
+</head>
+
+<body>
+    <header>
+        <img src="logo.jpg" alt="Webinar logo">
+        <h1>Webinar on Machine Learning and Artificial Intelligence</h1>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>About the Webinar</h2>
+            <p>
+                This webinar will cover the fundamentals of machine learning and
+                artificial intelligence, including real-world applications and
+                future trends.
+            </p>
+        </section>
+          <section class="founder-card">
+            <img src="founder.jpg" alt="Portrait of the company Founder">
+
+            <div>
+                <h2>The Founder of the Company</h2>
+                <p>
+                    The Founder is an expert in the field of machine learning and
+                    artificial intelligence, with years of experience in both
+                    academia and industry.
+                </p>
+
+                <h3>Achievements of the Founder</h3>
+                <ul>
+                    <li>Established the company with a vision for advancing AI technology.</li>
+                    <li>Published influential research in leading AI journals.</li>
+                    <li>Received the Lifetime Achievement Award in Machine Learning.</li>
+                    <li>Led the development of groundbreaking AI technologies.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="ceo-card">
+            <img src="ceo.jpg" alt="Portrait of the company CEO">
+
+            <div>
+                <h2>The CEO of the Company</h2>
+                <p>
+                    The CEO is an expert in the field of machine learning and
+                    artificial intelligence, with years of experience in both
+                    academia and industry.
+                </p>
+
+                <h3>Achievements of the CEO</h3>
+                <ul>
+                    <li>Published over 50 research papers in top-tier journals.</li>
+                    <li>Recipient of the prestigious AI Innovator Award.</li>
+                    <li>Keynote speaker at international AI conferences.</li>
+                    <li>Led successful AI projects across various industries.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Machine Learning and AI Webinar. All rights reserved.
+    </footer>
+</body>
+</html>

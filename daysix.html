@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="changeColor()">Click me</button>
+    <p class="p1">paragraph1</p>
+    <p class="p2">paragraph2</p>
+<script>
+    function changeColor() {
+        let x = document.querySelectorAll("p");
+        for (let i = 0; i < x.length; i++) {
+            x[i].style.color = "purple";
+        }
+    }
+</script>
+</body>
+</html>

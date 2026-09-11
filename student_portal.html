@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Markwise | Student Mark Portal</title>
+	<style>
+		:root {
+			--ink: #17212b;
+			--muted: #66737e;
+			--line: #dce4e8;
+			--paper: #ffffff;
+			--wash: #f3f7f6;
+			--teal: #087f75;
+			--teal-dark: #065d57;
+			--orange: #e76f51;
+			--green: #16805b;
+			--red: #c44536;
+			--shadow: 0 18px 45px rgba(24, 51, 59, 0.10);
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			color: var(--ink);
+			background: var(--wash);
+			font-family: Georgia, "Times New Roman", serif;
+		}
+
+		body::before {
+			content: "";
+			position: fixed;
+			inset: 0 0 auto;
+			height: 280px;
+			z-index: -1;
+			background: linear-gradient(135deg, #d9eee8 0%, #f3f7f6 70%);
+		}
+
+		.shell {
+			width: min(1120px, calc(100% - 36px));
+			margin: 0 auto;
+			padding: 38px 0 56px;
+		}
+
+		header {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 24px;
+			margin-bottom: 28px;
+		}
+
+		.eyebrow {
+			margin: 0 0 8px;
+			color: var(--orange);
+			font: 700 12px/1.2 Arial, sans-serif;
+			letter-spacing: 2px;
+			text-transform: uppercase;
+		}
+
+		h1, h2, p { margin-top: 0; }
+
+		h1 {
+			max-width: 600px;
+			margin-bottom: 8px;
+			font-size: clamp(2.2rem, 5vw, 4.3rem);
+			line-height: .96;
+			letter-spacing: -1.5px;
+		}
+
+		.intro {
+			max-width: 530px;
+			margin-bottom: 0;
+			color: var(--muted);
+			font: 16px/1.6 Arial, sans-serif;
+		}
+
+		.mark {
+			color: var(--teal);
+		}
+
+		.status {
+			min-width: 158px;
+			padding: 13px 16px;
+			border: 1px solid rgba(8, 127, 117, .25);
+			border-radius: 4px;
+			color: var(--teal-dark);
+			background: rgba(255, 255, 255, .6);
+			font: 700 12px/1.35 Arial, sans-serif;
+			text-align: center;
+		}
+
+		.status::before {
+			content: "";
+			display: inline-block;
+			width: 7px;
+			height: 7px;
+			margin-right: 7px;
+			border-radius: 50%;
+			background: var(--green);
+			vertical-align: 1px;
+		}
+
+		.workspace {
+			display: grid;
+			grid-template-columns: minmax(0, 1.5fr) minmax(290px, .8fr);
+			gap: 22px;
+			align-items: start;
+		}
+
+		.panel {
+			padding: 28px;
+			border: 1px solid rgba(220, 228, 232, .9);
+			border-radius: 8px;
+			background: var(--paper);
+			box-shadow: var(--shadow);
+		}
+
+		.panel-heading {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 15px;
+			margin-bottom: 22px;
+		}
+
+		h2 {
+			margin-bottom: 0;
+			font-size: 25px;
+		}
+
+		.step {
+			color: var(--orange);
+			font: 700 12px Arial, sans-serif;
+		}
+
+		.student-fields {
+			display: grid;
+			grid-template-columns: 1.4fr .8fr;
+			gap: 16px;
+			margin-bottom: 28px;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 7px;
+			color: var(--muted);
+			font: 700 12px Arial, sans-serif;
+			letter-spacing: .4px;
+			text-transform: uppercase;
+		}
+
+		input {
+			width: 100%;
+			border: 1px solid var(--line);
+			border-radius: 4px;
+			padding: 12px 13px;
+			color: var(--ink);
+			background: #fbfcfc;
+			font: 16px Arial, sans-serif;
+		}
+
+		input:focus {
+			outline: 3px solid rgba(8, 127, 117, .14);
+			border-color: var(--teal);
+		}
+
+		.subject-head, .subject-row {
+			display: grid;
+			grid-template-columns: minmax(150px, 1fr) 105px 105px 40px;
+			gap: 10px;
+			align-items: center;
+		}
+
+		.subject-head {
+			padding: 0 10px 8px;
+			border-bottom: 1px solid var(--line);
+			color: var(--muted);
+			font: 700 11px Arial, sans-serif;
+			letter-spacing: .4px;
+			text-transform: uppercase;
+		}
+
+		.subject-row {
+			padding: 10px;
+			border-bottom: 1px solid #edf1f2;
+		}
+
+		.subject-row input { padding: 10px; }
+
+		.remove-btn {
+			width: 32px;
+			height: 32px;
+			border: 1px solid #f0c9c2;
+			border-radius: 4px;
+			color: var(--red);
+			background: #fff8f6;
+			cursor: pointer;
+			font: 700 18px Arial, sans-serif;
+		}
+
+		.remove-btn:hover { background: #fde8e3; }
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin-top: 20px;
+		}
+
+		button {
+			border: 0;
+			border-radius: 4px;
+			padding: 12px 17px;
+			cursor: pointer;
+			font: 700 13px Arial, sans-serif;
+		}
+
+		.primary { color: white; background: var(--teal); }
+		.primary:hover { background: var(--teal-dark); }
+		.secondary { color: var(--teal-dark); background: #e4f2ef; }
+		.quiet { color: var(--muted); background: transparent; }
+		button:focus-visible { outline: 3px solid rgba(231, 111, 81, .45); outline-offset: 2px; }
+
+		.results {
+			position: sticky;
+			top: 20px;
+		}
+
+		.result-kicker {
+			margin-bottom: 3px;
+			color: var(--muted);
+			font: 700 12px Arial, sans-serif;
+			letter-spacing: 1px;
+			text-transform: uppercase;
+		}
+
+		.student-name {
+			min-height: 34px;
+			margin-bottom: 22px;
+			font-size: 27px;
+		}
+
+		.score-box {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			padding: 18px 0;
+			border-top: 1px solid var(--line);
+			border-bottom: 1px solid var(--line);
+		}
+
+		.score-box strong { color: var(--teal); font-size: 58px; line-height: 1; }
+		.score-box span { color: var(--muted); font: 700 13px Arial, sans-serif; }
+
+		.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+		.metric { padding: 13px; border-radius: 4px; background: #f3f8f7; }
+		.metric span { display: block; margin-bottom: 5px; color: var(--muted); font: 11px Arial, sans-serif; text-transform: uppercase; }
+		.metric strong { font-size: 22px; }
+
+		.grade {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 15px 0 2px;
+			font: 700 15px Arial, sans-serif;
+		}
+
+		.grade strong { color: var(--orange); font-size: 30px; }
+		.passed { color: var(--green); }
+		.failed { color: var(--red); }
+		.hint { margin: 20px 0 0; color: var(--muted); font: 13px/1.5 Arial, sans-serif; }
+
+		@media (max-width: 760px) {
+			.shell { width: min(100% - 24px, 600px); padding-top: 24px; }
+			header { display: block; }
+			.status { display: inline-block; margin-top: 18px; }
+			.workspace { grid-template-columns: 1fr; }
+			.results { position: static; }
+		}
+
+		@media (max-width: 500px) {
+			.panel { padding: 20px 14px; }
+			.student-fields { grid-template-columns: 1fr; gap: 12px; }
+			.subject-head, .subject-row { grid-template-columns: minmax(105px, 1fr) 72px 72px 32px; gap: 6px; }
+			.subject-head { padding-left: 4px; padding-right: 4px; font-size: 9px; }
+			.subject-row { padding: 8px 4px; }
+			.subject-row input { padding: 9px 7px; font-size: 14px; }
+		}
+	</style>
+</head>
+<body>
+	<main class="shell">
+		<header>
+			<div>
+				<p class="eyebrow">Academic record / 2026</p>
+				<h1>Make every <span class="mark">mark</span> count.</h1>
+				<p class="intro">Enter a student's subject marks and get a clear result in seconds. The portal calculates the total, average, percentage and grade for you.</p>
+			</div>
+			<div class="status">Calculation ready</div>
+		</header>
+
+		<section class="workspace" aria-label="Student mark calculator">
+			<form class="panel" id="marksForm">
+				<div class="panel-heading">
+					<h2>Enter student marks</h2>
+					<span class="step">01 / DETAILS</span>
+				</div>
+
+				<div class="student-fields">
+					<div>
+						<label for="studentName">Student name</label>
+						<input id="studentName" name="studentName" type="text" placeholder="e.g. Ananya Kumar">
+					</div>
+					<div>
+						<label for="studentId">Student ID</label>
+						<input id="studentId" name="studentId" type="text" placeholder="e.g. STU-1024">
+					</div>
+				</div>
+
+				<div class="panel-heading">
+					<h2>Subject marks</h2>
+					<span class="step">02 / SCORES</span>
+				</div>
+
+				<div class="subject-head" aria-hidden="true">
+					<span>Subject</span><span>Mark</span><span>Max</span><span></span>
+				</div>
+				<div id="subjectRows"></div>
+
+				<div class="actions">
+					<button class="secondary" id="addSubject" type="button">+ Add subject</button>
+					<button class="primary" type="submit">Calculate result</button>
+					<button class="quiet" id="resetForm" type="button">Reset</button>
+				</div>
+			</form>
+
+			<aside class="panel results" aria-live="polite">
+				<p class="result-kicker">03 / Result</p>
+				<h2 class="student-name" id="resultName">Your student</h2>
+				<div class="score-box">
+					<strong id="percentage">0%</strong>
+					<span id="resultStatus">Waiting for marks</span>
+				</div>
+				<div class="metrics">
+					<div class="metric"><span>Total</span><strong id="total">0 / 0</strong></div>
+					<div class="metric"><span>Average</span><strong id="average">0</strong></div>
+				</div>
+				<div class="grade"><span>Overall grade</span><strong id="grade">-</strong></div>
+				<p class="hint">Pass mark: 35% overall. Each subject is also checked against its own pass mark.</p>
+			</aside>
+		</section>
+	</main>
+
+	<script>
+		const subjectRows = document.getElementById("subjectRows");
+		const marksForm = document.getElementById("marksForm");
+		const resultName = document.getElementById("resultName");
+		const studentName = document.getElementById("studentName");
+		const percentage = document.getElementById("percentage");
+		const total = document.getElementById("total");
+		const average = document.getElementById("average");
+		const grade = document.getElementById("grade");
+		const resultStatus = document.getElementById("resultStatus");
+
+		function addSubject(name = "", mark = "", maximum = 100) {
+			const row = document.createElement("div");
+			row.className = "subject-row";
+			row.innerHTML = `
+				<input class="subject-name" type="text" aria-label="Subject name" placeholder="e.g. Mathematics" value="${name}">
+				<input class="subject-mark" type="number" aria-label="Mark scored" min="0" step="0.01" placeholder="0" value="${mark}">
+				<input class="subject-max" type="number" aria-label="Maximum mark" min="1" step="0.01" value="${maximum}">
+				<button class="remove-btn" type="button" aria-label="Remove subject">x</button>
+			`;
+			row.querySelector(".remove-btn").addEventListener("click", () => {
+				if (subjectRows.children.length > 1) row.remove();
+				calculateResult();
+			});
+			subjectRows.appendChild(row);
+		}
+
+		function getGrade(value) {
+			if (value >= 90) return "A+";
+			if (value >= 80) return "A";
+			if (value >= 70) return "B";
+			if (value >= 60) return "C";
+			if (value >= 50) return "D";
+			if (value >= 35) return "E";
+			return "F";
+		}
+
+		function calculateResult() {
+			const rows = [...document.querySelectorAll(".subject-row")];
+			let scored = 0;
+			let possible = 0;
+			let allSubjectsPassed = true;
+
+			rows.forEach((row) => {
+				const markInput = row.querySelector(".subject-mark");
+				const maxInput = row.querySelector(".subject-max");
+				const mark = Number(markInput.value) || 0;
+				const maximum = Number(maxInput.value) || 0;
+				markInput.setCustomValidity(mark > maximum ? "Mark cannot be greater than the maximum mark." : "");
+				if (mark > maximum) allSubjectsPassed = false;
+				if (maximum > 0) {
+					scored += Math.min(mark, maximum);
+					possible += maximum;
+					if ((mark / maximum) * 100 < 35) allSubjectsPassed = false;
+				}
+			});
+
+			const result = possible ? (scored / possible) * 100 : 0;
+			const student = studentName.value.trim() || "Your student";
+			resultName.textContent = student;
+			percentage.textContent = `${result.toFixed(1)}%`;
+			total.textContent = `${scored.toFixed(1)} / ${possible.toFixed(1)}`;
+			average.textContent = rows.length ? (scored / rows.length).toFixed(1) : "0";
+			grade.textContent = possible ? getGrade(result) : "-";
+			resultStatus.textContent = possible ? (result >= 35 && allSubjectsPassed ? "Passed" : "Needs review") : "Waiting for marks";
+			resultStatus.className = result >= 35 && allSubjectsPassed ? "passed" : (possible ? "failed" : "");
+		}
+
+		document.getElementById("addSubject").addEventListener("click", () => addSubject());
+		document.getElementById("resetForm").addEventListener("click", () => {
+			marksForm.reset();
+			subjectRows.innerHTML = "";
+			addSubject("Mathematics", "", 100);
+			addSubject("Science", "", 100);
+			addSubject("English", "", 100);
+			calculateResult();
+		});
+		marksForm.addEventListener("submit", (event) => {
+			event.preventDefault();
+			calculateResult();
+			marksForm.reportValidity();
+		});
+		marksForm.addEventListener("input", calculateResult);
+
+		addSubject("Mathematics", "", 100);
+		addSubject("Science", "", 100);
+		addSubject("English", "", 100);
+	</script>
+</body>
+</html>

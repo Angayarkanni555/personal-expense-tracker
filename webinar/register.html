@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register for Webinar</title>
+</head>
+<body>
+    <header style="border: 2px solid black; padding: 10px; background-color:rgb(38, 35, 119);">
+        <img src="logo.jpg" alt="Logo" style="width: 100px; height: auto; float: left; margin-right: 10px;">
+        <h1 style="color: white;"><center>WEBINAR ON MACHINE LEARNING AND ARTIFICIAL INTELLIGENCE</center></h1>
+    </header>
+    <form action="submit_registration.php" method="POST" style="max-width: 600px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px;">
+        <h2 style="text-align: center;">Register for the Webinar</h2>
+        <label for="Name">Full Name:</label><br>
+        <input type="text" id="name" name="name" required style="width: 100%; padding: 10px; margin-bottom: 15px;"><br>
+
+        <label for="Email">Email Address:</label><br>
+        <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; margin-bottom: 15px;"><br>
+
+        <label for="Phone">Phone Number:</label><br>
+        <input type="tel" id="phone" name="phone" required style="width: 100%; padding: 10px; margin-bottom: 15px;"><br>
+        <label for="College">College/University:</label><br>
+        <input type="text" id="college" name="college" required style="width: 100%; padding: 10px; margin-bottom: 15px;"><br>
+        <label for="State">State:</label><br>
+        <select id="state" name="state" required style="width: 100%; padding: 10px; margin-bottom: 15px;">
+            <option value="">Select your State</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Telangana">Telangana</option>
+        </select>
+
+        <button type="submit" style="width: 100%; padding: 15px; background-color: #262377; color: white; border: none; border-radius: 5px; font-size: 16px;">Submit Registration</button>
+    </form>
+</body>
+</html>

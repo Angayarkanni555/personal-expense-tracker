@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Angayarkanni M, Computer Science Engineering student and aspiring software developer." />
+  <title>Angayarkanni M | Portfolio</title>
+  <style>
+    :root { --ink:#172033; --muted:#65708a; --paper:#fbfcff; --navy:#10213f; --violet:#7258f8; --violet-soft:#eeeaff; --mint:#3bd5af; --line:#e4e8f1; --card:#fff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .container { width:min(1120px, calc(100% - 40px)); margin:auto; }
+    .nav { position:sticky; top:0; z-index:10; background:rgba(251,252,255,.88); backdrop-filter:blur(14px); border-bottom:1px solid rgba(228,232,241,.75); }
+    .nav-inner { height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight:800; font-size:1.16rem; letter-spacing:-.04em; }
+    .brand span { color:var(--violet); }
+    nav { display:flex; gap:24px; color:var(--muted); font-size:.9rem; font-weight:650; }
+    nav a:hover { color:var(--violet); }
+    .hero { min-height:640px; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:60px; padding:72px 0; overflow:hidden; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--violet); background:var(--violet-soft); border-radius:999px; padding:6px 12px; font-size:.78rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px rgba(59,213,175,.16); }
+    h1 { margin:18px 0; max-width:690px; color:var(--navy); font-size:clamp(2.8rem, 6vw, 5.2rem); line-height:1.03; letter-spacing:-.065em; }
+    h1 em { color:var(--violet); font-style:normal; }
+    .lead { max-width:600px; font-size:1.08rem; color:var(--muted); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:10px; padding:12px 18px; font-weight:750; font-size:.94rem; transition:.2s transform,.2s background; }
+    .button:hover { transform:translateY(-2px); }
+    .button.primary { color:white; background:var(--navy); box-shadow:0 12px 25px rgba(16,33,63,.18); }
+    .button.secondary { background:white; border:1px solid var(--line); }
+    .hero-art { position:relative; min-height:365px; display:grid; place-items:center; }
+    .orb { width:min(340px, 75vw); aspect-ratio:1; border-radius:42% 58% 63% 37% / 43% 39% 61% 57%; background:linear-gradient(145deg, var(--violet), #a596ff); transform:rotate(-16deg); box-shadow:25px 25px 0 #dfe7ff; }
+    .profile { position:absolute; width:230px; padding:23px; border-radius:18px; background:rgba(255,255,255,.92); box-shadow:0 20px 55px rgba(38,48,87,.18); transform:rotate(5deg); }
+    .profile-mark { width:63px; height:63px; display:grid; place-items:center; border-radius:16px; color:white; background:var(--navy); font-size:1.5rem; font-weight:850; }
+    .profile h2 { margin:14px 0 2px; font-size:1.1rem; letter-spacing:-.035em; }
+    .profile p { margin:0; color:var(--muted); font-size:.82rem; }
+    .mini-chip { position:absolute; right:0; bottom:22px; padding:10px 14px; background:#eafff8; color:#08795d; border-radius:11px; font-size:.82rem; font-weight:800; box-shadow:0 10px 30px rgba(19,100,77,.1); }
+    section { padding:92px 0; }
+    .section-label { color:var(--violet); font-size:.78rem; font-weight:850; text-transform:uppercase; letter-spacing:.1em; }
+    h2 { margin:8px 0 14px; color:var(--navy); font-size:clamp(2rem, 4vw, 3rem); letter-spacing:-.055em; line-height:1.1; }
+    .section-intro { margin:0; max-width:620px; color:var(--muted); }
+    .about-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:70px; align-items:start; }
+    .fact-list { display:grid; gap:0; margin-top:14px; border-top:1px solid var(--line); }
+    .fact { display:flex; justify-content:space-between; gap:16px; padding:15px 0; border-bottom:1px solid var(--line); font-size:.92rem; }
+    .fact span { color:var(--muted); } .fact strong { text-align:right; }
+    .about-copy { font-size:1.1rem; color:#3e4960; }
+    .skills { background:#f0f3fb; }
+    .skill-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:36px; }
+    .skill-card { min-height:160px; padding:24px; border:1px solid var(--line); border-radius:16px; background:white; }
+    .skill-card .num { color:var(--violet); font-weight:850; font-size:.8rem; }
+    .skill-card h3 { margin:12px 0 9px; font-size:1.08rem; letter-spacing:-.03em; }
+    .skill-card p { margin:0; color:var(--muted); font-size:.89rem; }
+    .projects-header { display:flex; align-items:end; justify-content:space-between; gap:24px; }
+    .project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px; }
+    .project { display:flex; flex-direction:column; min-height:375px; padding:26px; border:1px solid var(--line); border-radius:18px; background:var(--card); overflow:hidden; transition:transform .22s, box-shadow .22s; }
+    .project:hover { transform:translateY(-6px); box-shadow:0 20px 40px rgba(37,52,91,.1); }
+    .project-icon { width:52px; height:52px; display:grid; place-items:center; border-radius:15px; background:var(--violet-soft); color:var(--violet); font-size:1.35rem; }
+    .project:nth-child(2) .project-icon { background:#e9fff8; color:#039d77; }
+    .project:nth-child(3) .project-icon { background:#fff1e5; color:#f27921; }
+    .project h3 { margin:22px 0 10px; font-size:1.32rem; line-height:1.2; letter-spacing:-.045em; }
+    .project p { margin:0; color:var(--muted); font-size:.92rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:22px; }
+    .tag { padding:4px 9px; border-radius:999px; color:#56617a; background:#f1f3f8; font-size:.72rem; font-weight:700; }
+    .contact-wrap { display:grid; grid-template-columns:.8fr 1.2fr; overflow:hidden; border-radius:22px; background:var(--navy); box-shadow:0 25px 50px rgba(16,33,63,.15); }
+    .contact-copy { padding:44px; color:white; } .contact-copy h2 { color:white; } .contact-copy p { color:#c3cee4; }
+    .contact-links { display:grid; gap:12px; margin-top:27px; font-size:.9rem; font-weight:650; }
+    .contact-links a { color:#fff; text-decoration:underline; text-decoration-color:#6d7ea3; text-underline-offset:4px; }
+    form { display:grid; gap:14px; padding:38px; background:white; }
+    label { display:grid; gap:6px; color:#4a5570; font-size:.8rem; font-weight:750; }
+    input, textarea { width:100%; border:1px solid var(--line); border-radius:9px; padding:12px; color:var(--ink); font:inherit; font-size:.92rem; outline-color:var(--violet); }
+    textarea { min-height:100px; resize:vertical; }
+    form .button { width:100%; border:0; cursor:pointer; font:inherit; }
+    footer { padding:24px 0 34px; color:var(--muted); font-size:.84rem; text-align:center; }
+    @media (max-width:800px) { nav { display:none; } .hero,.about-grid,.contact-wrap { grid-template-columns:1fr; } .hero { gap:20px; padding:56px 0; min-height:auto; } .hero-art { min-height:280px; } .skill-grid,.project-grid { grid-template-columns:1fr; } .project { min-height:300px; } section { padding:65px 0; } .contact-copy,form { padding:30px 24px; } }
+    @media (max-width:420px) { .container { width:min(100% - 28px, 1120px); } .profile { width:205px; } .mini-chip { right:-3px; bottom:0; } h1 { font-size:2.9rem; } }
+  </style>
+</head>
+<body>
+  <header class="nav"><div class="container nav-inner"><a class="brand" href="#home">A<span>.</span>M</a><nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></div></header>
+  <main>
+    <section id="home" class="container hero">
+      <div><span class="eyebrow">Computer Science Student</span><h1>Building thoughtful <em>digital</em> solutions.</h1><p class="lead">I’m Angayarkanni, an aspiring software developer who enjoys turning ideas into practical, intelligent experiences with code.</p><div class="actions"><a class="button primary" href="#projects">Explore my work <span>→</span></a><a class="button secondary" href="#contact">Let’s connect</a></div></div>
+      <div class="hero-art" aria-label="Portfolio introduction illustration"><div class="orb"></div><div class="profile"><div class="profile-mark">AM</div><h2>Angayarkanni M</h2><p>Python • Web • AI</p></div><div class="mini-chip">● Open to opportunities</div></div>
+    </section>
+    <section id="about"><div class="container about-grid"><div><div class="section-label">01 / About me</div><h2>Curious by nature. Driven by impact.</h2><div class="fact-list"><div class="fact"><span>Based in</span><strong>Madurai, Tamil Nadu</strong></div><div class="fact"><span>Studying</span><strong>B.E. Computer Science</strong></div><div class="fact"><span>Graduating</span><strong>2028</strong></div></div></div><div class="about-copy"><p>I am a Computer Science Engineering student at Kamaraj College of Engineering and Technology with a strong interest in software development and problem-solving.</p><p>I enjoy combining Python, web technologies, data, and machine learning to create useful projects. Through internships and hands-on learning, I am continuously sharpening my skills in building reliable, people-focused solutions.</p></div></div></section>
+    <section id="skills" class="skills"><div class="container"><div class="section-label">02 / Skills</div><h2>A practical, growing toolkit.</h2><p class="section-intro">Technologies I use to take an idea from a simple concept to a working solution.</p><div class="skill-grid"><article class="skill-card"><div class="num">01</div><h3>Languages & Web</h3><p>Python, HTML, CSS, JavaScript and SQL fundamentals.</p></article><article class="skill-card"><div class="num">02</div><h3>Data & AI</h3><p>NumPy, Pandas, Scikit-learn, OpenCV, MediaPipe and machine learning.</p></article><article class="skill-card"><div class="num">03</div><h3>Tools & Frameworks</h3><p>Flask, MySQL, Git, GitHub, VS Code, DBMS and RAG workflows.</p></article></div></div></section>
+    <section id="projects"><div class="container"><div class="projects-header"><div><div class="section-label">03 / Selected projects</div><h2>Things I’ve been building.</h2></div></div><div class="project-grid"><article class="project"><div class="project-icon">✦</div><h3>VentureIQ</h3><p>An AI-based startup validation system that evaluates viability, business risks, competitors, and gaps in the market.</p><div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Scikit-learn</span><span class="tag">MySQL</span></div></article><article class="project"><div class="project-icon">♡</div><h3>MindCare AI</h3><p>A context-aware mental wellness assistant that provides conversational support through knowledge retrieval.</p><div class="tags"><span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">RAG</span></div></article><article class="project"><div class="project-icon">⌁</div><h3>Sign Language Converter</h3><p>A computer-vision system that recognizes Indian Sign Language gestures and translates them into text or speech.</p><div class="tags"><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">Python</span><span class="tag">ML</span></div></article></div></div></section>
+    <section id="contact"><div class="container contact-wrap"><div class="contact-copy"><div class="section-label" style="color:#9d8dff">04 / Contact</div><h2>Let’s create something meaningful.</h2><p>Have a project, an opportunity, or simply want to say hello? I’d love to hear from you.</p><div class="contact-links"><a href="mailto:angayarkanni456@gmail.com">angayarkanni456@gmail.com</a><a href="https://github.com/Angayarkanni555" target="_blank" rel="noopener">github.com/Angayarkanni555</a><a href="https://www.linkedin.com/in/angayarkanni-mohan-24aa103a1" target="_blank" rel="noopener">LinkedIn profile</a></div></div><form id="contact-form"><label>Your name<input id="name" type="text" placeholder="Your name" required /></label><label>Email address<input id="email" type="email" placeholder="you@example.com" required /></label><label>Your message<textarea id="message" placeholder="Tell me a little about your idea..." required></textarea></label><button class="button primary" type="submit">Send message <span>→</span></button></form></div></section>
+  </main>
+  <footer><div class="container">© <span id="year"></span> Angayarkanni M. Designed and built with care.</div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Portfolio enquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = 'mailto:angayarkanni456@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONCLICK</title>
+</head>
+<body>
+    <h2 id="text">Hello, World!</h2>
+    <button onclick="changeText()">Click Me!</button>
+    <script>
+        function changeText() {
+            document.getElementById("text").innerHTML = "You clicked the button!";
+        }   </script>
+
+        <h3>Click the button above!</h3>
+        <style>
+            button {
+                width: 100px;
+                height: 100px;
+                border:2px solid rgb(81, 19, 216);
+                margin: 20px;
+                padding: 10px;
+            }
+        </style>
+</body>
+</html>

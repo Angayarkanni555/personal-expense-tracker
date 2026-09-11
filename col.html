@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ABC College of Engineering</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header, footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav {
+            background-color: #eeeeee;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 15px;
+            text-decoration: none;
+        }
+
+        section {
+            padding: 15px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 70%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #cccccc;
+        }
+
+        img {
+            width: 250px;
+            height: 150px;
+        }
+
+        form {
+            padding: 10px;
+        }
+
+        input {
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>ABC College of Engineering</h1>
+        <p>Knowledge • Innovation • Excellence</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#about">About Us</a>
+        <a href="#departments">Departments</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Our College</h2>
+
+            <figure>
+                <img src="college.jpg" alt="College Building">
+                <figcaption>Our College Campus</figcaption>
+            </figure>
+
+            <p>
+                ABC College of Engineering provides quality education
+                and encourages students to develop knowledge and skills.
+            </p>
+        </section>
+
+        <!-- Departments using List -->
+        <section id="departments">
+            <h2>Departments</h2>
+
+            <ul>
+                <li>Computer Science and Engineering</li>
+                <li>Information Technology</li>
+                <li>Electronics and Communication Engineering</li>
+                <li>Mechanical Engineering</li>
+            </ul>
+        </section>
+
+        <!-- Courses using Table -->
+        <section id="courses">
+            <h2>Courses Offered</h2>
+
+            <table>
+                <tr>
+                    <th>Course</th>
+                    <th>Duration</th>
+                    <th>Seats</th>
+                </tr>
+
+                <tr>
+                    <td>B.E. Computer Science</td>
+                    <td>4 Years</td>
+                    <td>60</td>
+                </tr>
+
+                <tr>
+                    <td>B.E. Information Technology</td>
+                    <td>4 Years</td>
+                    <td>60</td>
+                </tr>
+
+                <tr>
+                    <td>B.E. Mechanical Engineering</td>
+                    <td>4 Years</td>
+                    <td>60</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Aside -->
+        <aside>
+            <h3>Latest News</h3>
+            <p>Admissions are now open for the academic year.</p>
+        </aside>
+
+        <!-- Admission Form -->
+        <section>
+            <h2>Admission Enquiry Form</h2>
+
+            <form>
+                <label>Name:</label>
+                <input type="text" name="name"><br>
+
+                <label>Email:</label>
+                <input type="email" name="email"><br>
+
+                <label>Course:</label>
+                <select>
+                    <option>CSE</option>
+                    <option>IT</option>
+                    <option>ECE</option>
+                    <option>Mechanical</option>
+                </select><br>
+
+                <label>Gender:</label>
+                <input type="radio" name="gender"> Male
+                <input type="radio" name="gender"> Female
+                <br>
+
+                <input type="submit" value="Submit">
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>© 2026 ABC College of Engineering</p>
+        <p>
+            Visit:
+            <a href="https://www.example.com">College Website</a>
+        </p>
+    </footer>
+
+</body>
+</html>

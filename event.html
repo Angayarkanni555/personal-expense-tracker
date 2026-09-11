@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+            button {
+                width: 100px;
+                height: 100px;
+                border:2px solid rgb(235, 159, 197);
+                margin: 20px;
+                padding: 10px;
+            }
+        </style>
+</head>
+<body> 
+ <h2>Event handling examples </h2>
+ <!--onclick-->
+ <button id="CLICK">CLICK ME</button>
+<p id="click1"></p>
+<button id="double click">DOUBLE CLICK ME</button>
+<p id="doubleclick1"></p>
+<div id="box">MOVE YOUR MOUSE</div>
+<p id="mouse1"></p>
+<input type="text" id="inputbox" placeholder="Type something here">
+<p id="input1"></p>
+<input type="text" id="name" placeholder="Enter your name">
+<p id="focus1"></p>
+<select id="course">
+    <option value="">Select an option</option>
+    <option value="Option 1">JAVASCRIPT</option>
+    <option value="Option 2">HTML</option>
+    <option value="Option 3">CSS</option>
+</select>
+<p id="changeEvent"></p>
+<input type="text" id="keybox" placeholder="Press any key">
+<p id="keyevent"></p>
+<form id="myform">
+    <input type="email" id="forminput" placeholder="Enter your email">
+    <button type="submit">Submit</button>
+</form>
+<p id="formevent"></p>
+<script>
+    document.getElementById("CLICK").addEventListener("click", function() {
+        document.getElementById("click1").innerHTML = "Button clicked!";
+    });
+    document.getElementById("double click").addEventListener("dblclick", function() {
+        document.getElementById("doubleclick1").innerHTML = "Button double clicked!";
+    });
+    document.getElementById("box").addEventListener("mousemove", function() {
+        document.getElementById("mouse1").innerHTML = "Mouse is moving!";
+    });
+    document.getElementById("inputbox").addEventListener("input", function() {
+        document.getElementById("input1").innerHTML = "Input value: " + this.value;
+    });
+    document.getElementById("name").addEventListener("focus", function() {
+        document.getElementById("focus1").innerHTML = "Input focused!";
+    });
+    document.getElementById("course").addEventListener("change", function() {
+        document.getElementById("changeEvent").innerHTML = "Selected course: " + this.value;
+    });
+    document.getElementById("keybox").addEventListener("keydown", function() {
+        document.getElementById("keyevent").innerHTML = "Key pressed!";
+    });
+    document.getElementById("myform").addEventListener("submit", function(event) {
+        event.preventDefault();
+        document.getElementById("formevent").innerHTML = "Form submitted!";
+    });
+    window.addEventListener("resize", function() {
+        console.log("window resized!");
+    });
+    window.addEventListener("scroll", function() {
+        console.log("window scrolling!");
+    });
+
+</script>
+</body>
+</html>
