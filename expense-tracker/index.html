@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Income &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Income &amp; Expense Tracker</h1>
+    <button type="button" id="theme">Dark mode</button>
+  </header>
+  <main>
+    <section class="cards" aria-label="Summary" aria-live="polite">
+      <article class="card"><h2>Total income</h2><p id="income" class="in"></p></article>
+      <article class="card"><h2>Total expenses</h2><p id="expense" class="out"></p></article>
+      <article class="card"><h2>Balance</h2><p id="balance"></p></article>
+    </section>
+
+    <section class="panel">
+      <h2 id="form-title">Add transaction</h2>
+      <form id="form" novalidate>
+        <label>Description <input id="description" maxlength="60"><small></small></label>
+        <label>Amount (₹) <input id="amount" type="number" min="0.01" step="0.01"><small></small></label>
+        <label>Type
+          <select id="type"><option value="">Select</option><option>Income</option><option>Expense</option></select><small></small></label>
+        <label>Category
+          <select id="category"><option value="">Select</option><option>Salary</option><option>Pocket money</option><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Bills</option><option>Other</option></select><small></small></label>
+        <label>Date <input id="date" type="date"><small></small></label>
+        <button id="save">Add</button>
+        <button type="button" id="cancel" hidden>Cancel</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Transactions</h2>
+      <div class="tools">
+        <label>Filter <select id="filter"><option>All</option><option>Income</option><option>Expense</option></select></label>
+        <button type="button" id="export">Export CSV</button>
+      </div>
+      <p id="empty">No transactions yet. Add your first one!</p>
+      <ul id="list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Spending by category</h2>
+      <div id="chart"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Balance in another currency</h2>
+      <label>Currency <select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option></select></label>
+      <button type="button" id="convert">Convert</button>
+      <p id="converted" role="status"></p>
+    </section>
+  </main>
+  <footer><p>Your data is saved only in this browser.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
